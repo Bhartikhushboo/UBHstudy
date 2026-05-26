@@ -18,6 +18,10 @@ Route::get('/', function () {
     return view('home');
 })->name('home');
 
+Route::get('/about', function () {
+    return view('about');
+})->name('about');
+
 Route::get('/study', [StudyController::class, 'viewer'])->name('viewer');
 Route::get('/study/{classSlug}', [StudyController::class, 'viewerClass'])->name('viewer.class');
 Route::get('/study/{classSlug}/{subjectSlug}', [StudyController::class, 'viewerSubject'])->name('viewer.subject');

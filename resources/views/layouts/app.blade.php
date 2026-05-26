@@ -16,7 +16,7 @@
       <a href="{{ route('home') }}" class="logo">Clariva.</a>
       <div class="nav-links">
         <a href="{{ route('viewer') }}" style="@yield('nav_study_style')">Study Material</a>
-        <a href="#">About</a>
+        <a href="{{ route('about') }}">About</a>
         <a href="#">Contact</a>
       </div>
       <div>
@@ -37,6 +37,7 @@
       </div>
       <div class="nav-links" style="display: flex;">
         <a href="{{ route('viewer') }}">Study Material</a>
+        <a href="{{ route('about') }}">About</a>
         <a href="#">Privacy</a>
         <a href="#">Contact</a>
       </div>
