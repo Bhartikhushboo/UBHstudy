@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Structure - Clariva Admin Panel</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .structure-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+        
+        .structure-column {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            display: flex;
+            flex-direction: column;
+            height: calc(100vh - 180px);
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .column-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--admin-bg);
+            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        }
+        
+        .column-title {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 16px;
+        }
+        
+        .column-body {
+            padding: 20px;
+            flex: 1;
+            overflow-y: auto;
+        }
+        
+        .tree-group {
+            margin-bottom: 24px;
+        }
+        
+        .tree-group-title {
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+        
+        .tree-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            border: 1px solid transparent;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 4px;
+        }
+        
+        .tree-item:hover {
+            background: var(--admin-bg);
+            border-color: var(--border-color);
+        }
+        
+        .tree-item.active {
+            background: rgba(45, 106, 79, 0.1);
+            border-color: var(--sidebar-active);
+            color: var(--sidebar-active);
+            font-weight: 600;
+        }
+        
+        .tree-item-actions {
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        
+        .tree-item:hover .tree-item-actions {
+            opacity: 1;
+        }
+        
+        .fixed-type {
+            padding: 16px;
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            margin-bottom: 12px;
+            background: var(--admin-bg);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .fixed-type i {
+            color: var(--text-muted);
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    ⬡ CLARIVA <span class="badge">Admin</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-label">Main Menu</div>
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="content-browser.html" class="nav-item">
+                    <i class="fa-solid fa-folder-open"></i>
+                    <span>All Content</span>
+                </a>
+                <a href="add-content.html" class="nav-item">
+                    <i class="fa-solid fa-pen-nib"></i>
+                    <span>Add Content</span>
+                </a>
+                <a href="structure.html" class="nav-item active">
+                    <i class="fa-solid fa-sitemap"></i>
+                    <span>Structure</span>
+                </a>
+                
+                <div class="nav-label" style="margin-top: 24px;">System</div>
+                <a href="#" class="nav-item">
+                    <i class="fa-solid fa-eye"></i>
+                    <span>Preview Site</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="admin-avatar">A</div>
+                <div class="admin-info">
+                    <div class="admin-name">Admin User</div>
+                    <div class="admin-role">Super Admin</div>
+                </div>
+                <a href="index.html" title="Sign Out" style="color: var(--text-muted);"><i class="fa-solid fa-arrow-right-from-bracket"></i></a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <h1 class="page-title">Manage Structure</h1>
+            </header>
+
+            <div class="content-area">
+                <div class="structure-grid">
+                    <!-- Column 1: Chapters -->
+                    <div class="structure-column">
+                        <div class="column-header">
+                            <span class="column-title">Chapters</span>
+                            <button class="btn btn-primary" style="padding: 6px 12px; font-size: 12px;">+ Add Chapter</button>
+                        </div>
+                        <div class="column-body">
+                            <div class="tree-group">
+                                <div class="tree-group-title">Class 9 Physics</div>
+                                <div class="tree-item active">
+                                    <span><i class="fa-solid fa-chevron-right" style="font-size: 10px; margin-right: 8px;"></i> Motion</span>
+                                    <div class="tree-item-actions">
+                                        <button class="btn-icon"><i class="fa-solid fa-pen" style="font-size: 12px;"></i></button>
+                                        <button class="btn-icon text-danger"><i class="fa-solid fa-trash" style="font-size: 12px;"></i></button>
+                                    </div>
+                                </div>
+                                <div class="tree-item">
+                                    <span><i class="fa-solid fa-chevron-right" style="font-size: 10px; margin-right: 8px;"></i> Force & Laws of Motion</span>
+                                    <div class="tree-item-actions">
+                                        <button class="btn-icon"><i class="fa-solid fa-pen" style="font-size: 12px;"></i></button>
+                                        <button class="btn-icon text-danger"><i class="fa-solid fa-trash" style="font-size: 12px;"></i></button>
+                                    </div>
+                                </div>
+                                <div class="tree-item">
+                                    <span><i class="fa-solid fa-chevron-right" style="font-size: 10px; margin-right: 8px;"></i> Gravitation</span>
+                                    <div class="tree-item-actions">
+                                        <button class="btn-icon"><i class="fa-solid fa-pen" style="font-size: 12px;"></i></button>
+                                        <button class="btn-icon text-danger"><i class="fa-solid fa-trash" style="font-size: 12px;"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="tree-group">
+                                <div class="tree-group-title">Class 10 Physics</div>
+                                <div class="tree-item">
+                                    <span><i class="fa-solid fa-chevron-right" style="font-size: 10px; margin-right: 8px;"></i> Light - Reflection</span>
+                                    <div class="tree-item-actions">
+                                        <button class="btn-icon"><i class="fa-solid fa-pen" style="font-size: 12px;"></i></button>
+                                        <button class="btn-icon text-danger"><i class="fa-solid fa-trash" style="font-size: 12px;"></i></button>
+                                    </div>
+                                </div>
+                                <div class="tree-item">
+                                    <span><i class="fa-solid fa-chevron-right" style="font-size: 10px; margin-right: 8px;"></i> Electricity</span>
+                                    <div class="tree-item-actions">
+                                        <button class="btn-icon"><i class="fa-solid fa-pen" style="font-size: 12px;"></i></button>
+                                        <button class="btn-icon text-danger"><i class="fa-solid fa-trash" style="font-size: 12px;"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Topics -->
+                    <div class="structure-column">
+                        <div class="column-header">
+                            <span class="column-title">Topics</span>
+                            <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 12px;">+ Add Topic</button>
+                        </div>
+                        <div class="column-body">
+                            <div class="tree-group">
+                                <div class="tree-group-title" style="color: var(--sidebar-active);">In Chapter: Motion</div>
+                                <div class="tree-item">
+                                    <span><i class="fa-regular fa-file-lines" style="margin-right: 8px; color: var(--text-muted);"></i> Distance & Displacement</span>
+                                    <div class="tree-item-actions">
+                                        <button class="btn-icon"><i class="fa-solid fa-pen" style="font-size: 12px;"></i></button>
+                                        <button class="btn-icon text-danger"><i class="fa-solid fa-trash" style="font-size: 12px;"></i></button>
+                                    </div>
+                                </div>
+                                <div class="tree-item">
+                                    <span><i class="fa-regular fa-file-lines" style="margin-right: 8px; color: var(--text-muted);"></i> Speed & Velocity</span>
+                                    <div class="tree-item-actions">
+                                        <button class="btn-icon"><i class="fa-solid fa-pen" style="font-size: 12px;"></i></button>
+                                        <button class="btn-icon text-danger"><i class="fa-solid fa-trash" style="font-size: 12px;"></i></button>
+                                    </div>
+                                </div>
+                                <div class="tree-item">
+                                    <span><i class="fa-regular fa-file-lines" style="margin-right: 8px; color: var(--text-muted);"></i> Acceleration</span>
+                                    <div class="tree-item-actions">
+                                        <button class="btn-icon"><i class="fa-solid fa-pen" style="font-size: 12px;"></i></button>
+                                        <button class="btn-icon text-danger"><i class="fa-solid fa-trash" style="font-size: 12px;"></i></button>
+                                    </div>
+                                </div>
+                                <div class="tree-item">
+                                    <span><i class="fa-regular fa-file-lines" style="margin-right: 8px; color: var(--text-muted);"></i> Equations of Motion</span>
+                                    <div class="tree-item-actions">
+                                        <button class="btn-icon"><i class="fa-solid fa-pen" style="font-size: 12px;"></i></button>
+                                        <button class="btn-icon text-danger"><i class="fa-solid fa-trash" style="font-size: 12px;"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 3: File Types -->
+                    <div class="structure-column">
+                        <div class="column-header">
+                            <span class="column-title">File Types (Fixed)</span>
+                        </div>
+                        <div class="column-body">
+                            <p class="text-muted" style="margin-bottom: 24px; font-size: 13px;">Every topic can contain exactly these three file types. This structure is locked to ensure consistency across the platform.</p>
+                            
+                            <div class="fixed-type">
+                                <i class="fa-regular fa-file-pdf"></i>
+                                <div>
+                                    <div style="font-weight: 600;">Unsolved Practice Paper</div>
+                                    <div class="text-muted" style="font-size: 12px; margin-top: 4px;">Questions only for student practice</div>
+                                </div>
+                            </div>
+                            
+                            <div class="fixed-type">
+                                <i class="fa-solid fa-file-pdf"></i>
+                                <div>
+                                    <div style="font-weight: 600;">Solved Practice Paper</div>
+                                    <div class="text-muted" style="font-size: 12px; margin-top: 4px;">Contains step-by-step solutions</div>
+                                </div>
+                            </div>
+                            
+                            <div class="fixed-type">
+                                <i class="fa-solid fa-clipboard-list"></i>
+                                <div>
+                                    <div style="font-weight: 600;">Worksheet</div>
+                                    <div class="text-muted" style="font-size: 12px; margin-top: 4px;">Quick revision exercises</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="js/app.js"></script>
+</body>
+</html>

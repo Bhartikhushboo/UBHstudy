@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Content - Clariva Admin Panel</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    ⬡ CLARIVA <span class="badge">Admin</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <div class="nav-label">Main Menu</div>
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="content-browser.html" class="nav-item">
+                    <i class="fa-solid fa-folder-open"></i>
+                    <span>All Content</span>
+                </a>
+                <a href="add-content.html" class="nav-item active">
+                    <i class="fa-solid fa-pen-nib"></i>
+                    <span>Add Content</span>
+                </a>
+                <a href="structure.html" class="nav-item">
+                    <i class="fa-solid fa-sitemap"></i>
+                    <span>Structure</span>
+                </a>
+                
+                <div class="nav-label" style="margin-top: 24px;">System</div>
+                <a href="#" class="nav-item">
+                    <i class="fa-solid fa-eye"></i>
+                    <span>Preview Site</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="admin-avatar">A</div>
+                <div class="admin-info">
+                    <div class="admin-name">Admin User</div>
+                    <div class="admin-role">Super Admin</div>
+                </div>
+                <a href="index.html" title="Sign Out" style="color: var(--text-muted);"><i class="fa-solid fa-arrow-right-from-bracket"></i></a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <h1 class="page-title">Add Content</h1>
+                <div style="display: flex; gap: 12px;">
+                    <button class="btn btn-secondary" id="btnSaveDraft">Save Draft</button>
+                    <button class="btn btn-primary" id="btnPublish">Publish</button>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <div class="split-layout">
+                    <!-- LEFT: Content Form -->
+                    <div class="split-left">
+                        <!-- Step 1: Metadata -->
+                        <div class="card">
+                            <h2 class="card-title" style="font-size: 16px; margin-bottom: 16px;">STEP 1 — Metadata</h2>
+                            <div class="form-group">
+                                <label class="form-label">Class</label>
+                                <select class="form-control" id="selectClass">
+                                    <option value="">Select Class...</option>
+                                    <option value="9">Class 9</option>
+                                    <option value="10">Class 10</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Subject</label>
+                                <select class="form-control" id="selectSubject" disabled>
+                                    <option value="">Select Subject...</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Chapter</label>
+                                <select class="form-control" id="selectChapter" disabled>
+                                    <option value="">Select Chapter...</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Topic</label>
+                                <select class="form-control" id="selectTopic" disabled>
+                                    <option value="">Select Topic...</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 0;">
+                                <label class="form-label">File Type</label>
+                                <select class="form-control" id="selectFileType">
+                                    <option value="Unsolved">Unsolved Practice Paper</option>
+                                    <option value="Solved">Solved Practice Paper</option>
+                                    <option value="Worksheet">Worksheet</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Content Editor -->
+                        <div class="card" style="display: flex; flex-direction: column;">
+                            <h2 class="card-title" style="font-size: 16px; margin-bottom: 16px;">STEP 2 — Content</h2>
+                            
+                            <!-- Editor Toolbar -->
+                            <div class="editor-toolbar">
+                                <button class="toolbar-btn" data-command="formatBlock" data-value="H1" title="Heading 1">H1</button>
+                                <button class="toolbar-btn" data-command="formatBlock" data-value="H2" title="Heading 2">H2</button>
+                                <button class="toolbar-btn" data-command="formatBlock" data-value="H3" title="Heading 3">H3</button>
+                                <div style="width: 1px; background: var(--input-border); margin: 0 4px;"></div>
+                                <button class="toolbar-btn" data-command="bold" title="Bold"><i class="fa-solid fa-bold"></i></button>
+                                <button class="toolbar-btn" data-command="italic" title="Italic"><i class="fa-solid fa-italic"></i></button>
+                                <button class="toolbar-btn" data-command="underline" title="Underline"><i class="fa-solid fa-underline"></i></button>
+                                <div style="width: 1px; background: var(--input-border); margin: 0 4px;"></div>
+                                <button class="toolbar-btn" data-command="insertOrderedList" title="Numbered List"><i class="fa-solid fa-list-ol"></i></button>
+                                <button class="toolbar-btn" data-command="insertUnorderedList" title="Bullet List"><i class="fa-solid fa-list-ul"></i></button>
+                                <button class="toolbar-btn" data-command="insertHorizontalRule" title="Divider"><i class="fa-solid fa-minus"></i></button>
+                                <div style="width: 1px; background: var(--input-border); margin: 0 4px;"></div>
+                                <button class="toolbar-btn" data-command="subscript" title="Subscript"><i class="fa-solid fa-subscript"></i></button>
+                                <button class="toolbar-btn" data-command="superscript" title="Superscript"><i class="fa-solid fa-superscript"></i></button>
+                                <div style="width: 1px; background: var(--input-border); margin: 0 4px;"></div>
+                                <button class="toolbar-btn" data-command="hiliteColor" data-value="yellow" title="Highlight"><i class="fa-solid fa-highlighter"></i></button>
+                                <button class="toolbar-btn" data-command="undo" title="Undo"><i class="fa-solid fa-rotate-left"></i></button>
+                                <button class="toolbar-btn" data-command="redo" title="Redo"><i class="fa-solid fa-rotate-right"></i></button>
+                                
+                                <!-- Custom Blocks -->
+                                <div style="width: 100%; height: 1px; background: var(--input-border); margin: 4px 0;"></div>
+                                <button class="toolbar-btn custom-block-btn" data-block="mcq" title="Insert MCQ Block">[ MCQ Block ]</button>
+                                <button class="toolbar-btn custom-block-btn" data-block="section" title="Insert Section Header">[ Section Header ]</button>
+                                <button class="toolbar-btn custom-block-btn" data-block="answer" title="Insert Answer Box">[ Answer Box ]</button>
+                                <button class="toolbar-btn custom-block-btn" data-block="tip" title="Insert Tip Box">[ Tip Box ]</button>
+                                <button class="toolbar-btn custom-block-btn" data-block="blank" title="Insert Blank Line">[ Blank Line ]</button>
+                            </div>
+                            
+                            <!-- Editor Content Area -->
+                            <div class="editor-content" id="editor" contenteditable="true">
+                                <p>Start writing study material here...</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Settings -->
+                        <div class="card">
+                            <h2 class="card-title" style="font-size: 16px; margin-bottom: 16px;">STEP 3 — Settings</h2>
+                            <div class="stats-grid" style="grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 0;">
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label class="form-label">Difficulty</label>
+                                    <select class="form-control" id="selectDifficulty">
+                                        <option value="Easy">Easy</option>
+                                        <option value="Medium" selected>Medium</option>
+                                        <option value="Hard">Hard</option>
+                                    </select>
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label class="form-label">Total Marks</label>
+                                    <input type="number" class="form-control" id="inputMarks" placeholder="e.g. 50">
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label class="form-label">Time Allowed (mins)</label>
+                                    <input type="number" class="form-control" id="inputTime" placeholder="e.g. 60">
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label class="form-label">Total Questions</label>
+                                    <input type="number" class="form-control" id="inputQuestions" placeholder="e.g. 20">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT: Live Preview -->
+                    <div class="split-right" id="previewPane">
+                        <div class="preview-header">
+                            <div style="font-family: var(--font-heading); font-weight: 700; letter-spacing: 1px;">CLARIVA</div>
+                            <div class="preview-badge" id="previewClassBadge">Cls 9</div>
+                        </div>
+                        <div class="preview-body">
+                            <div style="text-align: center; border-bottom: 2px solid var(--text-primary); padding-bottom: 16px; margin-bottom: 24px;">
+                                <h1 style="margin: 0; font-size: 24px; text-transform: uppercase;" id="previewType">UNSOLVED PRACTICE PAPER</h1>
+                                <p style="margin: 8px 0 0 0; color: var(--text-secondary); font-family: var(--font-body); font-weight: 500;" id="previewTopicInfo">Motion | Speed & Velocity</p>
+                            </div>
+                            
+                            <!-- Syncs with the rich text editor -->
+                            <div id="livePreviewContent">
+                                <p>Start writing study material here...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="js/app.js"></script>
+</body>
+</html>
