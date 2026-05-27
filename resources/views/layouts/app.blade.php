@@ -17,7 +17,7 @@
       <div class="nav-links">
         <a href="{{ route('viewer') }}" style="@yield('nav_study_style')">Study Material</a>
         <a href="{{ route('about') }}">About</a>
-        <a href="#">Contact</a>
+        <a href="{{ route('contact') }}">Contact</a>
       </div>
       <div>
         @yield('nav_action')
@@ -39,7 +39,7 @@
         <a href="{{ route('viewer') }}">Study Material</a>
         <a href="{{ route('about') }}">About</a>
         <a href="#">Privacy</a>
-        <a href="#">Contact</a>
+        <a href="{{ route('contact') }}">Contact</a>
       </div>
     </div>
   </footer>

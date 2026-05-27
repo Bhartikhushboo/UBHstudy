@@ -202,135 +202,101 @@
         });
     });
     // ─── Sidebar Toggle via data-toggle / data-id attributes ─────────────────
-    const treeNav = document.querySelector('.tree-nav');
 
+    const treeNav = document.querySelector('.tree-nav');
 
     if (treeNav) {
 
       treeNav.addEventListener('click', function (e) {
+
         const header = e.target.closest('[data-toggle]');
+
         if (!header) return;
 
         e.preventDefault();
         e.stopPropagation();
 
-        // Subject rows have a data-subject-href — navigate (full reload) instead of toggling
-        const subjectHref = header.getAttribute('data-subject-href');
-        if (subjectHref) {
-          window.location.href = subjectHref;
-          return;
-        }
-
-        // Chapter rows — accordion toggle only
         const targetId = header.getAttribute('data-toggle');
-        const panel = document.querySelector('[data-id="' + targetId + '"]');
+
+        const panel = document.querySelector(
+          '[data-id="' + targetId + '"]'
+        );
+
         if (!panel) return;
 
         const icon = header.querySelector('.icon');
+
+        // CLOSE
         if (panel.classList.contains('open')) {
+
           panel.classList.remove('open');
-          if (icon) icon.textContent = '▶';
+
+          if (icon) {
+            icon.textContent = '▶';
+          }
+
         } else {
+
+          // OPEN
           panel.classList.add('open');
-          if (icon) icon.textContent = '▼';
-        }
-      });
-    }
-    // ─── Click handler for topics (AJAX) and class buttons (full reload) ──────
-    document.addEventListener('click', function (e) {
-      const link = e.target.closest('a');
-      if (!link) return;
-      const href = link.getAttribute('href');
-      if (!href) return;
 
-      // Class buttons → full page reload so sidebar rebuilds
-      if (link.classList.contains('btn')) return;
-
-      // Topic / material links → AJAX
-      if (href.includes('/study-material/')) {
-        e.preventDefault();
-        loadContent(href);
-      }
-    });
-
-    // ─── AJAX content loader ────────────────────────────────────────────
-    function loadContent(url) {
-      const overlay = document.getElementById('loading-overlay');
-      overlay.style.display = 'flex';
-      fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
-        // .then(r => { if (!r.ok) throw new Error(); return r.text(); })
-        .then(response => {
-
-          if (!response.ok) {
-            throw new Error('Failed to load content');
-          }
-
-          return response.text();
-        })
-        .then(html => {
-          document.getElementById('main-content').innerHTML = html;
-          history.pushState(null, '', url);
-          overlay.style.display = 'none';
-          window.scrollTo(0, 0);
-          highlightActive(url);
-        })
-        .catch(() => {
-          overlay.style.display = 'none';
-          window.location.href = url;
-        });
-    }
-
-    // ─── Highlight active topic after AJAX nav ────────────────────────────
-    function highlightActive(url) {
-      const normalized = url.replace(/\/+$/, '');
-      document.querySelectorAll('.sidebar a.tree-leaf').forEach(a => {
-        a.classList.remove('active');
-        if (a.getAttribute('href').replace(/\/+$/, '') === normalized) {
-          a.classList.add('active');
-        }
-      });
-    }
-
-    // ─── Auto-expand on page load ─────────────────────────────────────────
-    window.addEventListener('DOMContentLoaded', function () {
-      // Open panels for server-marked active headers
-      document.querySelectorAll('[data-toggle]').forEach(function (header) {
-        if (header.classList.contains('active')) {
-          const panel = document.querySelector('[data-id="' + header.getAttribute('data-toggle') + '"]');
-          if (panel) {
-            panel.classList.add('open');
-            const icon = header.querySelector('.icon');
-            if (icon) icon.textContent = '▼';
+          if (icon) {
+            icon.textContent = '▼';
           }
         }
       });
+    }
 
-      // If nothing was active, open the first subject and first chapter
-      const hasActive = document.querySelector('[data-toggle].active');
-      if (!hasActive) {
-        const first = document.querySelector('[data-toggle]');
-        if (first) {
-          first.classList.add('active');
-          const panel = document.querySelector('[data-id="' + first.getAttribute('data-toggle') + '"]');
-          if (panel) {
-            panel.classList.add('open');
-            const icon = first.querySelector('.icon');
-            if (icon) icon.textContent = '▼';
-            // First chapter inside
-            const firstChap = panel.querySelector('[data-toggle]');
-            if (firstChap) {
-              firstChap.classList.add('active');
-              const chapPanel = document.querySelector('[data-id="' + firstChap.getAttribute('data-toggle') + '"]');
-              if (chapPanel) {
-                chapPanel.classList.add('open');
-                const chapIcon = firstChap.querySelector('.icon');
-                if (chapIcon) chapIcon.textContent = '▼';
+    // If nothing was active, open the first subject and first chapter
+    const hasActive = document.querySelector('[data-toggle].active');
+
+    if (!hasActive) {
+
+      const first = document.querySelector('[data-toggle]');
+
+      if (first) {
+
+        first.classList.add('active');
+
+        const panel = document.querySelector(
+          '[data-id="' + first.getAttribute('data-toggle') + '"]'
+        );
+
+        if (panel) {
+
+          panel.classList.add('open');
+
+          const icon = first.querySelector('.icon');
+
+          if (icon) {
+            icon.textContent = '▼';
+          }
+
+          // First chapter inside
+          const firstChap = panel.querySelector('[data-toggle]');
+
+          if (firstChap) {
+
+            firstChap.classList.add('active');
+
+            const chapPanel = document.querySelector(
+              '[data-id="' + firstChap.getAttribute('data-toggle') + '"]'
+            );
+
+            if (chapPanel) {
+
+              chapPanel.classList.add('open');
+
+              const chapIcon = firstChap.querySelector('.icon');
+
+              if (chapIcon) {
+                chapIcon.textContent = '▼';
               }
             }
           }
         }
       }
-    });
+    }
 
     window.addEventListener('popstate', function () { location.reload(); });
   </script>

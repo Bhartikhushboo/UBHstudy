@@ -29,7 +29,7 @@
         background: var(--primary-light);
         border-color: var(--primary);
     }
-    .editor-content {
+    .editor-content, .editor-source {
         min-height: 400px;
         padding: 20px;
         background: white;
@@ -38,8 +38,16 @@
         overflow-y: auto;
         font-family: var(--font-body);
         line-height: 1.6;
+        width: 100%;
     }
-    .editor-content:focus {
+    .editor-source {
+        display: none;
+        font-family: 'Courier New', Courier, monospace;
+        font-size: 14px;
+        white-space: pre-wrap;
+        resize: vertical;
+    }
+    .editor-content:focus, .editor-source:focus {
         outline: none;
         border-color: var(--primary);
     }
@@ -52,7 +60,21 @@
     #livePreviewContent h1 { font-size: 24px; margin-bottom: 16px; border-bottom: 2px solid #333; }
     #livePreviewContent h2 { font-size: 20px; margin-top: 24px; margin-bottom: 12px; color: var(--primary); }
     #livePreviewContent p { margin-bottom: 12px; }
-    .mcq-block { background: #f9f9f9; padding: 16px; border-left: 4px solid var(--primary); margin: 16px 0; border-radius: 4px; }
+    .mcq-block { 
+        background: #f9f9f9; 
+        padding: 20px 24px; 
+        border-left: 4px solid var(--primary); 
+        margin: 16px 0; 
+        border-radius: 4px; 
+    }
+    .mcq-block ol { 
+        margin: 0; 
+        padding-left: 0; 
+        list-style-position: inside; 
+    }
+    .mcq-block li {
+        margin-bottom: 8px;
+    }
     .answer-box-block { background: #e8f5e9; padding: 12px; border: 1px dashed #2e7d32; margin: 12px 0; border-radius: 4px; }
     .tip-box-block { background: #fffde7; padding: 12px; border: 1px solid #fbc02d; margin: 12px 0; border-radius: 4px; }
     .question-block { background: #f0f4f8; padding: 16px; border-left: 4px solid var(--primary); margin: 16px 0; border-radius: 4px; }
@@ -145,12 +167,17 @@
                     <button type="button" class="toolbar-btn custom-block-btn" data-block="section" title="Insert Section Header">[ Section ]</button>
                     <button type="button" class="toolbar-btn custom-block-btn" data-block="answer" title="Insert Answer Box">[ Answer ]</button>
                     <button type="button" class="toolbar-btn custom-block-btn" data-block="tip" title="Insert Tip Box">[ Tip ]</button>
+                    <div style="flex-grow: 1;"></div>
+                    <button type="button" class="toolbar-btn" id="toggleHtml" title="Toggle HTML Source">
+                        <i class="fa-solid fa-code"></i> HTML
+                    </button>
                 </div>
                 
                 <!-- Editor Content Area -->
                 <div class="editor-content" id="editor" contenteditable="true">
                     <p>Start writing study material here...</p>
                 </div>
+                <textarea class="editor-source" id="editorSource"></textarea>
             </div>
 
             <!-- Step 3: Settings -->
@@ -283,8 +310,31 @@
 
     // Editor Logic
     const editor         = document.getElementById('editor');
+    const editorSource   = document.getElementById('editorSource');
+    const toggleHtmlBtn  = document.getElementById('toggleHtml');
     const formContent    = document.getElementById('formContent');
     const livePreviewContent = document.getElementById('livePreviewContent');
+
+    toggleHtmlBtn.addEventListener('click', function() {
+        const isSourceView = editorSource.style.display === 'block';
+        
+        if (isSourceView) {
+            // Switch to Visual Editor
+            editor.innerHTML = editorSource.value;
+            editor.style.display = 'block';
+            editorSource.style.display = 'none';
+            this.innerHTML = '<i class="fa-solid fa-code"></i> HTML';
+            this.classList.remove('btn-primary');
+        } else {
+            // Switch to Source Editor
+            editorSource.value = editor.innerHTML;
+            editor.style.display = 'none';
+            editorSource.style.display = 'block';
+            this.innerHTML = '<i class="fa-solid fa-eye"></i> Visual';
+            this.classList.add('btn-primary');
+        }
+        syncEditor();
+    });
 
     document.querySelectorAll('.toolbar-btn[data-command]').forEach(btn => {
         btn.addEventListener('mousedown', function(e) {
@@ -303,10 +353,19 @@
     });
 
     editor.addEventListener('input', syncEditor);
+    editorSource.addEventListener('input', syncEditor);
 
     function syncEditor() {
-        formContent.value = editor.innerHTML;
-        livePreviewContent.innerHTML = editor.innerHTML;
+        const html = editor.style.display === 'none' ? editorSource.value : editor.innerHTML;
+        formContent.value = html;
+        livePreviewContent.innerHTML = html;
+        
+        // If we're in source view, also sync back to editor (invisible) for when we switch back
+        if (editor.style.display === 'none') {
+            editor.innerHTML = editorSource.value;
+        } else {
+            editorSource.value = editor.innerHTML;
+        }
     }
 
     function insertCustomBlock(type) {

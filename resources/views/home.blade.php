@@ -24,19 +24,19 @@
   <section class="stats-bar">
     <div class="container flex justify-between items-center" style="flex-wrap: wrap; gap: var(--spacing-md);">
       <div class="stat-item">
-        <div class="stat-number">4</div>
+        <div class="stat-number">{{ $subjectCount }}</div>
         <div class="stat-label">Subjects</div>
       </div>
       <div class="stat-item">
-        <div class="stat-number">174</div>
+        <div class="stat-number">{{ number_format($chapterCount) }}</div>
         <div class="stat-label">Chapters</div>
       </div>
       <div class="stat-item">
-        <div class="stat-number">1,500+</div>
+        <div class="stat-number">{{ $topicCount > 1000 ? number_format($topicCount) . '+' : number_format($topicCount) }}</div>
         <div class="stat-label">Topics</div>
       </div>
       <div class="stat-item">
-        <div class="stat-number">4,700+</div>
+        <div class="stat-number">{{ $fileCount > 1000 ? number_format($fileCount) . '+' : number_format($fileCount) }}</div>
         <div class="stat-label">Files</div>
       </div>
     </div>
@@ -70,39 +70,16 @@
   <section class="container" style="padding: 0 var(--spacing-lg) var(--spacing-2xl);">
     <h2 class="page-title">Explore Subjects</h2>
     <div class="subject-grid">
-      
-      <!-- Physics -->
-      <a href="{{ route('viewer') }}" class="card">
-        <div class="subject-icon icon-physics">⚡</div>
-        <h3 class="card-title">Physics</h3>
-        <p class="text-secondary" style="font-size: 14px; margin-bottom: var(--spacing-md);">24 chapters, 310 topics</p>
+      @foreach($subjects as $subject)
+      <a href="{{ route('viewer.subject', ['classSlug' => 'class-9', 'subjectSlug' => $subject->slug]) }}" class="card">
+        <div class="subject-icon" style="background: {{ $subject->color }}15; color: {{ $subject->color }};">{{ $subject->icon ?? '📚' }}</div>
+        <h3 class="card-title">{{ $subject->name }}</h3>
+        <p class="text-secondary" style="font-size: 14px; margin-bottom: var(--spacing-md);">
+          {{ $subject->chapters_count }} chapters, {{ $subject->topics_count }} topics
+        </p>
         <div class="text-primary" style="font-weight: 600; font-size: 14px;">Explore &rarr;</div>
       </a>
-
-      <!-- Chemistry -->
-      <a href="{{ route('viewer') }}" class="card">
-        <div class="subject-icon icon-chemistry">🧪</div>
-        <h3 class="card-title">Chemistry</h3>
-        <p class="text-secondary" style="font-size: 14px; margin-bottom: var(--spacing-md);">18 chapters, 280 topics</p>
-        <div class="text-primary" style="font-weight: 600; font-size: 14px;">Explore &rarr;</div>
-      </a>
-
-      <!-- Mathematics -->
-      <a href="{{ route('viewer') }}" class="card">
-        <div class="subject-icon icon-maths">📐</div>
-        <h3 class="card-title">Mathematics</h3>
-        <p class="text-secondary" style="font-size: 14px; margin-bottom: var(--spacing-md);">32 chapters, 450 topics</p>
-        <div class="text-primary" style="font-weight: 600; font-size: 14px;">Explore &rarr;</div>
-      </a>
-
-      <!-- Biology -->
-      <a href="{{ route('viewer') }}" class="card">
-        <div class="subject-icon icon-biology">🧬</div>
-        <h3 class="card-title">Biology</h3>
-        <p class="text-secondary" style="font-size: 14px; margin-bottom: var(--spacing-md);">22 chapters, 320 topics</p>
-        <div class="text-primary" style="font-weight: 600; font-size: 14px;">Explore &rarr;</div>
-      </a>
-
+      @endforeach
     </div>
   </section>
 @endsection

@@ -48,8 +48,9 @@
                 {{ $chap->name }}
             </div>
             @if ($material)
-                <button id="download-pdf-btn" class="btn btn-primary" onclick="openLeadModal('{{ $downloadFileName }}', '{{ $sub->name }}', '{{ $cls->name }}')">
-                    <span style="margin-right: 8px;">📄</span> Download PDF
+                <button id="download-pdf-btn" class="btn btn-primary"
+                    onclick="openLeadModal('{{ $downloadFileName }}', '{{ $sub->name }}', '{{ $cls->name }}')">
+                    <span style="margin-right: 8px;"></span> Download PDF
                 </button>
             @endif
         </div>
@@ -140,7 +141,7 @@
                     <div
                         style="margin-top: 60px; border-top: 1px solid #ccc; padding-top: 20px; display: flex; justify-content: space-between; font-size: 14px; opacity: 0.7;">
                         <div>Total: {{ $material->total_marks }} Marks | Time: {{ $material->time_allowed }} mins</div>
-                        <div>&copy; Clariva — uniboardhub.com</div>
+                        <div>&copy; Clariva - uniboardhub.com</div>
                     </div>
                 </div>
             </div>

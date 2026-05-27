@@ -15,9 +15,9 @@ class StudyController extends Controller
     {
         $classes = SyllabusClass::with(['subjects.chapters.topics.studyMaterials'])->get();
 
-        $selectedTopic     = null;
-        $selectedTopicId   = $request->query('topic');
-        $selectedClassId   = $request->has('class') ? (int)$request->query('class') : null;
+        $selectedTopic = null;
+        $selectedTopicId = $request->query('topic');
+        $selectedClassId = $request->has('class') ? (int) $request->query('class') : null;
         $selectedChapterId = null;
         $selectedSubjectId = null;
 
@@ -40,8 +40,8 @@ class StudyController extends Controller
                     $selectedTopic = Topic::where('slug', $topicSlug)
                         ->whereHas('chapter', function ($q) use ($chapterSlug, $subjectSlug, $classSlug) {
                             $q->where('slug', $chapterSlug)
-                              ->whereHas('syllabusClass', fn ($cq) => $cq->where('slug', $classSlug))
-                              ->whereHas('subject',       fn ($sq) => $sq->where('slug', $subjectSlug));
+                                ->whereHas('syllabusClass', fn($cq) => $cq->where('slug', $classSlug))
+                                ->whereHas('subject', fn($sq) => $sq->where('slug', $subjectSlug));
                         })
                         ->with(['chapter.subject', 'chapter.syllabusClass', 'studyMaterials.fileType'])
                         ->first();
@@ -90,23 +90,31 @@ class StudyController extends Controller
 
         // ── Resolve IDs from selected topic ──────────────────────────────────────
         if ($selectedTopic) {
-            $selectedTopicId   = $selectedTopic->id;
+            $selectedTopicId = $selectedTopic->id;
             $selectedChapterId = $selectedTopic->chapter_id;
             $selectedSubjectId = $selectedTopic->chapter->subject_id;
-            $selectedClassId   = $selectedTopic->chapter->class_id;
+            $selectedClassId = $selectedTopic->chapter->class_id;
         }
 
         if ($request->ajax()) {
             return view('partials.viewer-content', compact(
-                'selectedTopic', 'selectedClassId', 'selectedSubjectId', 'selectedChapterId', 'selectedTopicId'
+                'selectedTopic',
+                'selectedClassId',
+                'selectedSubjectId',
+                'selectedChapterId',
+                'selectedTopicId'
             ))->render();
         }
 
         $emptyState = null;
 
         return view('viewer', compact(
-            'classes', 'selectedTopic',
-            'selectedClassId', 'selectedSubjectId', 'selectedChapterId', 'selectedTopicId',
+            'classes',
+            'selectedTopic',
+            'selectedClassId',
+            'selectedSubjectId',
+            'selectedChapterId',
+            'selectedTopicId',
             'emptyState'
         ));
     }
@@ -137,13 +145,13 @@ class StudyController extends Controller
         }
 
         return view('viewer', [
-            'classes'           => $classes,
-            'selectedTopic'     => null,
-            'selectedClassId'   => $activeClass->id,
+            'classes' => $classes,
+            'selectedTopic' => null,
+            'selectedClassId' => $activeClass->id,
             'selectedSubjectId' => null,
             'selectedChapterId' => null,
-            'selectedTopicId'   => null,
-            'emptyState'        => $emptyState,
+            'selectedTopicId' => null,
+            'emptyState' => $emptyState,
         ]);
     }
 
@@ -152,7 +160,7 @@ class StudyController extends Controller
     {
         $classes = SyllabusClass::with(['subjects.chapters.topics.studyMaterials'])->get();
 
-        $activeClass   = SyllabusClass::where('slug', $classSlug)->firstOrFail();
+        $activeClass = SyllabusClass::where('slug', $classSlug)->firstOrFail();
         $activeSubject = Subject::where('slug', $subjectSlug)->firstOrFail();
 
         // Redirect to first material in curriculum order for this subject
@@ -177,13 +185,13 @@ class StudyController extends Controller
         }
 
         return view('viewer', [
-            'classes'           => $classes,
-            'selectedTopic'     => null,
-            'selectedClassId'   => $activeClass->id,
+            'classes' => $classes,
+            'selectedTopic' => null,
+            'selectedClassId' => $activeClass->id,
             'selectedSubjectId' => $activeSubject->id,
             'selectedChapterId' => null,
-            'selectedTopicId'   => null,
-            'emptyState'        => $emptyState,
+            'selectedTopicId' => null,
+            'emptyState' => $emptyState,
         ]);
     }
     // ── Helper: first published material for an entire class (curriculum order) ──
@@ -191,12 +199,13 @@ class StudyController extends Controller
     {
         foreach ($cls->subjects as $subject) {
             $chapters = $subject->chapters
-                ->filter(fn($c) => (int)$c->class_id === (int)$classId)
+                ->filter(fn($c) => (int) $c->class_id === (int) $classId)
                 ->sortBy('chapter_no');
             foreach ($chapters as $chapter) {
                 foreach ($chapter->topics as $topic) {   // already ordered by order_index
                     $mat = $topic->studyMaterials->where('status', 'published')->first();
-                    if ($mat) return $mat;
+                    if ($mat)
+                        return $mat;
                 }
             }
         }
@@ -207,14 +216,16 @@ class StudyController extends Controller
     private function firstMaterialForSubject($cls, $classId, $subjectId): ?StudyMaterial
     {
         foreach ($cls->subjects as $subject) {
-            if ((int)$subject->id !== (int)$subjectId) continue;
+            if ((int) $subject->id !== (int) $subjectId)
+                continue;
             $chapters = $subject->chapters
-                ->filter(fn($c) => (int)$c->class_id === (int)$classId)
+                ->filter(fn($c) => (int) $c->class_id === (int) $classId)
                 ->sortBy('chapter_no');
             foreach ($chapters as $chapter) {
                 foreach ($chapter->topics as $topic) {
                     $mat = $topic->studyMaterials->where('status', 'published')->first();
-                    if ($mat) return $mat;
+                    if ($mat)
+                        return $mat;
                 }
             }
         }
